@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Nail The Interview</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Nail The Interview – Turn any job description into a focused interview prep plan with tailored questions."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-mark">NT</div>
+          <div class="brand-text">
+            <div class="brand-title">NailTheInterview</div>
+            <div class="brand-tagline">
+              Turn any job description into a laser‑focused prep plan.
+            </div>
+          </div>
+        </div>
+        <div class="header-meta">
+          <span class="badge badge-primary">v1 · Solo Prep</span>
+          <span class="badge badge-outline">No login required</span>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <!-- Panel 1: Job description input -->
+        <section class="panel panel-input">
+          <div class="panel-header">
+            <div>
+              <h2>Job Description</h2>
+              <p class="panel-subtitle">
+                Drop in the full posting. We will extract key skills, themes, and
+                responsibilities to shape your interview preparation.
+              </p>
+            </div>
+          </div>
+
+          <label class="field">
+            <div class="field-label">
+              Job description
+              <span class="field-helper">The richer the description, the better your prep.</span>
+            </div>
+            <textarea
+              id="jd-input"
+              class="textarea"
+              rows="14"
+              placeholder="Paste the full job description here, including responsibilities, requirements, and about the company..."
+            ></textarea>
+          </label>
+
+          <div class="field field-inline">
+           
+            <div class="pill-toggle" id="focus-toggle">
+              <button class="pill active" data-value="balanced">Balanced</button>
+              <button class="pill" data-value="technical">Technical Heavy</button>
+              <button class="pill" data-value="behavioral">Behavioral Heavy</button>
+            </div>
+          </div>
+
+          <button id="generate-btn" class="btn btn-primary">
+            Generate prep plan
+          </button>
+          <p id="input-error" class="input-error" aria-live="polite"></p>
+        </section>
+
+        <!-- Panel 2: Tailored interview prep -->
+        <section class="panel panel-output">
+          <div class="panel-header">
+            <div>
+              <h2>Your tailored interview prep</h2>
+              <p class="panel-subtitle">
+                Skill‑aligned question sets you can practice, refine, and revisit before the interview.
+              </p>
+            </div>
+            <button id="copy-all-btn" class="btn btn-ghost" disabled>
+              Copy all questions
+            </button>
+          </div>
+
+          <div class="prep-section">
+            <div id="results-placeholder" class="results-placeholder">
+              <h3>Nothing here yet</h3>
+              <p>
+                Paste a job description on the left and click
+                <span class="inline-pill">Generate prep plan</span> to see
+                structured interview questions tuned to that role.
+              </p>
+              <ul class="placeholder-list">
+                <li>Highlight the responsibilities the interviewer cares about.</li>
+                <li>Surface the core technical and domain skills.</li>
+                <li>Generate behavioral and scenario‑based prompts to rehearse.</li>
+              </ul>
+            </div>
+
+            <div id="results-container" class="results-container" hidden></div>
+          </div>
+        </section>
+
+        <!-- Panel 3: Voice interviewer simulation -->
+        <section class="panel panel-sim">
+          <div class="simulator">
+            <div class="simulator-header">
+              <div>
+                <h3 class="simulator-title">Voice interviewer simulation</h3>
+                <p class="simulator-subtitle">
+                  Practice answering out loud with a female interviewer voice. After each answer,
+                  you will get quick feedback based on the job description.
+                </p>
+              </div>
+              <div class="simulator-badges">
+                <span class="badge badge-outline">Beta</span>
+              </div>
+            </div>
+
+            <div class="simulator-controls">
+              <button id="sim-start" class="btn btn-primary btn-sim-main" disabled>
+                Start voice round
+              </button>
+              <button id="sim-next" class="btn btn-ghost btn-sim-aux" disabled>
+                Next question
+              </button>
+              <button id="sim-stop" class="btn btn-ghost btn-sim-aux" disabled>
+                Stop voice
+              </button>
+            </div>
+
+            <div class="simulator-status-row">
+              <div class="simulator-status">
+                <span class="sim-indicator" id="sim-indicator"></span>
+                <span id="sim-status-text">Generate a prep plan to unlock simulation.</span>
+              </div>
+              <div class="sim-voice-note">
+                Voice uses your browser’s built‑in speech engine; quality may vary by device.
+              </div>
+            </div>
+
+            <div class="simulator-body">
+              <div class="sim-question-block">
+                <div class="field-label">Current question</div>
+                <div id="sim-question" class="sim-question">
+                  No active question yet. Start a voice round to begin.
+                </div>
+              </div>
+
+              <div class="sim-answer-block">
+                <label class="field">
+                  <div class="field-label">
+                    Your answer (for feedback)
+                    <span class="field-helper">
+                      You can answer out loud and let us capture it, or jot down key points here so we can evaluate them.
+                    </span>
+                  </div>
+                  <textarea
+                    id="sim-answer"
+                    class="textarea textarea-compact"
+                    rows="4"
+                    placeholder="Summarize your spoken answer here. Focus on situation, actions, and impact..."
+                  ></textarea>
+                </label>
+                <div class="sim-actions">
+                  <button id="sim-voice-answer" class="btn btn-ghost btn-sim-voice" disabled>
+                    Answer with my voice
+                  </button>
+                  <button id="sim-eval" class="btn btn-primary btn-sim-eval" disabled>
+                    Check my answer
+                  </button>
+                </div>
+              </div>
+
+              <div id="sim-feedback" class="sim-feedback" aria-live="polite"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>Built for focused, JD‑driven interview preparation.</span>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+

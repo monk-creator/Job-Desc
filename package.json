@@ -1,0 +1,15 @@
+{
+  "name": "nail- the- interview",
+  "version": "1.0.0",
+  "description": "NailTheInterview – JD-driven Interview Preparation Web App.",
+  "private": true,
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "interview-prep",
+    "job-description",
+    "web-app"
+  ]
+}
+
